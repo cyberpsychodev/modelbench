@@ -49,7 +49,7 @@ cargo test --locked
 ## Container
 
 ```sh
-docker run --rm ghcr.io/cyberpsychodev/modelbench:v0.1.0
+docker run --rm ghcr.io/cyberpsychodev/modelbench:v0.2.0
 ```
 
 The image runs the CLI on the bundled sample. Mount files read-only and pass the in-container path to analyze your own data. For live measurements, use the native CLI on the machine running Ollama. The container uses its own loopback interface.
@@ -59,3 +59,18 @@ The image runs the CLI on the bundled sample. Mount files read-only and pass the
 Include your OS, version and a small, sanitized reproduction when reporting a bug. Run `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` before opening a pull request.
 
 [MIT license](LICENSE) · Built by [cyberpsychodev](https://github.com/cyberpsychodev)
+
+## v0.2.0 · Run analytics · Prompt lab
+
+Use the desktop tabs or launch directly with [`--analysis`](docs/analysis.png) / [`--tools`](docs/tools.png).
+
+1. Mean decode speed
+2. Nearest-rank P95 total duration
+3. Speed variation coefficient
+4. Relative speed against a baseline
+5. Minimum throughput filter
+6. Rank by stability or latency
+7. Export filtered analytics as TSV
+8. Four task-specific prompts
+9. Remember and recall a prompt in memory
+10. Import model tags from a report and remove duplicates

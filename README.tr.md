@@ -13,3 +13,18 @@ PowerShell üzerinden örneği çalıştırmak için çıkarılan klasörde şu 
 ```
 
 [Kaynak koddan derleme ve ayrıntılar](README.md)
+
+## v0.2.0 · Run analytics · Prompt lab
+
+Masaüstü uygulamasında sekmeleri kullan veya doğrudan aç [`--analysis`](docs/analysis.png) / [`--tools`](docs/tools.png).
+
+1. Ortalama üretim hızı
+2. P95 toplam süre
+3. Hız değişim katsayısı
+4. Referans modele göre hız
+5. Minimum hız filtresi
+6. Kararlılık veya gecikme sıralaması
+7. TSV analiz raporu
+8. Dört hazır istem
+9. İstemi oturum içinde saklama ve çağırma
+10. Model etiketlerini rapordan alma ve tekrarları temizleme

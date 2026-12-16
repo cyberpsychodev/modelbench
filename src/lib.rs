@@ -165,3 +165,24 @@ mod tests {
         assert!(bench("", "", 0).is_err())
     }
 }
+pub fn percentile(values: &[f64]) -> f64 {
+    if values.is_empty() {
+        return 0.;
+    }
+    let mut data = values.to_vec();
+    data.sort_by(f64::total_cmp);
+    data[(95 * data.len()).div_ceil(100) - 1]
+}
+pub fn variation(values: &[f64]) -> f64 {
+    let n = values.len() as f64;
+    let mean = values.iter().sum::<f64>() / n;
+    if values.is_empty() || mean == 0. {
+        return 0.;
+    }
+    100. * (values.iter().map(|x| (x - mean).powi(2)).sum::<f64>() / n).sqrt() / mean
+}
+#[test]
+fn distribution() {
+    assert_eq!(percentile(&[4., 1., 3.]), 4.);
+    assert_eq!(variation(&[1., 3.]), 50.);
+}

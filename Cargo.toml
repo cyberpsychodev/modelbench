@@ -1,6 +1,6 @@
 [package]
 name = "modelbench"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Benchmark local Ollama models with repeated runs, median decode speed and JSON reports."
 license = "MIT"
@@ -29,3 +29,4 @@ ureq = { version = "2.12", default-features = false }
 [profile.release]
 strip = true
 opt-level = 2
+
