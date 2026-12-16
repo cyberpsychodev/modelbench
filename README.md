@@ -10,6 +10,19 @@
 
 ![Compare local inference speed with the bundled sample](docs/preview.png)
 
+## Compare · v0.2.1
+
+Choose two models in **Compare**. Click a category card to isolate it, star the rows you care about and export a filtered CSV or Markdown report. Bars show magnitude within a row. The right column shows B minus A and percentage change relative to the absolute value of A.
+
+![Compare](docs/compare.png)
+
+[30 measures and 20 comparison functions](docs/checks.md) · Run `cargo test --locked` to verify.
+
+    modelbench-cli --compare examples/demo.json 1 2
+
+Add a metric number and ceiling for CI. The command fails when B exceeds the ceiling or is undefined. All indices start at 1.
+
+
 ## First run
 
 Extract the ZIP and launch **modelbench.exe**. The desktop app uses Rust, egui and OpenGL. The Windows build is portable and unsigned.
@@ -49,7 +62,7 @@ cargo test --locked
 ## Container
 
 ```sh
-docker run --rm ghcr.io/cyberpsychodev/modelbench:v0.2.0
+docker run --rm ghcr.io/cyberpsychodev/modelbench:v0.2.1
 ```
 
 The image runs the CLI on the bundled sample. Mount files read-only and pass the in-container path to analyze your own data. For live measurements, use the native CLI on the machine running Ollama. The container uses its own loopback interface.

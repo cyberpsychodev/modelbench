@@ -1,4 +1,7 @@
 fn main() -> Result<(), String> {
+    if modelbench::compare::cli()? {
+        return Ok(());
+    }
     let args: Vec<_> = std::env::args().skip(1).collect();
     let mut data = match args.as_slice() {
         [] => modelbench::parse(modelbench::SAMPLE)?,

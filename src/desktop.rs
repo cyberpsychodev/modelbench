@@ -203,8 +203,8 @@ impl App {
 use eframe::egui::*;
 use std::path::Path;
 
-const BG: Color32 = Color32::from_rgb(14, 13, 19);
-const PANEL: Color32 = Color32::from_rgb(26, 24, 34);
+const BG: Color32 = Color32::from_rgb(13, 14, 19);
+const PANEL: Color32 = Color32::from_rgb(25, 26, 34);
 const SOFT: Color32 = Color32::from_rgb(182, 174, 196);
 const WHITE: Color32 = Color32::from_rgb(235, 241, 252);
 
@@ -255,7 +255,7 @@ fn panel() -> Frame {
     Frame::new()
         .inner_margin(18)
         .fill(PANEL)
-        .stroke(Stroke::new(1_f32, Color32::from_rgb(55, 50, 65)))
+        .stroke(Stroke::new(1_f32, Color32::from_rgb(47, 48, 60)))
         .corner_radius(16)
 }
 fn metrics(ui: &mut Ui, data: [(&str, String); 3]) {
@@ -308,13 +308,28 @@ impl eframe::App for App {
                 ui.spacing_mut().button_padding = vec2(10., 6.);
                 ui.spacing_mut().interact_size.y = 26.;
                 self.poll(ui);
+                let prior = self.tools.page;
                 banner(ui, &mut self.tools.page);
+                if self.tools.page == 3
+                    && prior != 3
+                    && self.tools.view.left == 0
+                    && self.tools.view.right == 0
+                {
+                    self.tools.view.right = 1;
+                }
                 ui.add_space(6.);
                 ScrollArea::vertical()
-                    .id_salt("workspace")
+                    .id_salt(("workspace", self.tools.page))
                     .auto_shrink([false, true])
                     .show(ui, |ui| {
-                        if self.tools.page == 0 {
+                        if self.tools.page == 3 {
+                            board(
+                                ui,
+                                &series(&self.report).expect("validated report"),
+                                &mut self.tools.view,
+                                &mut self.status,
+                            )
+                        } else if self.tools.page == 0 {
                             self.draw(ui)
                         } else {
                             self.tools(ui)
@@ -339,12 +354,16 @@ fn main() -> eframe::Result {
         Box::new(|cc| {
             let mut v = Visuals::dark();
             v.override_text_color = Some(WHITE);
-            v.selection.bg_fill = Color32::from_rgb(75, 57, 83);
-            v.widgets.inactive.bg_fill = Color32::from_rgb(36, 46, 65);
+            v.selection.bg_fill = Color32::from_rgb(64, 61, 86);
+            v.widgets.inactive.bg_fill = Color32::from_rgb(39, 40, 52);
             cc.egui_ctx.set_visuals(v);
             let mut a = App::default();
             if let Some(p) = std::env::args_os().nth(1) {
                 match p.to_str() {
+                    Some("--compare") => {
+                        a.tools.page = 3;
+                        a.tools.view.right = 1;
+                    }
                     Some("--analysis") => a.tools.page = 1,
                     Some("--tools") => a.tools.page = 2,
                     _ => a.load(p.as_ref()),

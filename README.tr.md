@@ -14,6 +14,18 @@ PowerShell üzerinden örneği çalıştırmak için çıkarılan klasörde şu 
 
 [Kaynak koddan derleme ve ayrıntılar](README.md)
 
+## Karşılaştırma · v0.2.1
+
+**Compare** sekmesinde iki model seç. Kategori kartlarıyla filtrele, önemli satırları yıldızla ve CSV veya Markdown olarak dışa aktar. Çubukların ölçeği satıra özeldir. Sağda B ile A arasındaki fark ve A’nın mutlak değerine göre yüzde değişim gösterilir.
+
+![Karşılaştırma](docs/compare.png)
+
+[30 ölçüm ve 20 karşılaştırma işlevi](docs/checks.md) · Testleri `cargo test --locked` ile çalıştırabilirsin.
+
+    modelbench-cli --compare examples/demo.json 1 2
+
+Komutun sonuna ölçüm numarası ve üst sınır ekleyebilirsin. B değeri sınırı aşarsa veya tanımsızsa komut hata kodu döndürür. Numaralar 1’den başlar.
+
 ## v0.2.0 · Run analytics · Prompt lab
 
 Masaüstü uygulamasında sekmeleri kullan veya doğrudan aç [`--analysis`](docs/analysis.png) / [`--tools`](docs/tools.png).

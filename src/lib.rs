@@ -186,3 +186,4 @@ fn distribution() {
     assert_eq!(percentile(&[4., 1., 3.]), 4.);
     assert_eq!(variation(&[1., 3.]), 50.);
 }
+pub mod compare;
