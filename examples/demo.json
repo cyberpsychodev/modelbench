@@ -1,0 +1,125 @@
+{
+  "synthetic": true,
+  "models": [
+    {
+      "model": "Swift 3B",
+      "runs": [
+        {
+          "eval_count": 128,
+          "eval_duration": 2000000000,
+          "total_duration": 2350000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 1900000000,
+          "total_duration": 2250000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 2100000000,
+          "total_duration": 2450000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 2200000000,
+          "total_duration": 2550000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 1800000000,
+          "total_duration": 2150000000
+        }
+      ]
+    },
+    {
+      "model": "Cedar 7B",
+      "runs": [
+        {
+          "eval_count": 128,
+          "eval_duration": 3250000000,
+          "total_duration": 3600000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 3150000000,
+          "total_duration": 3500000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 3350000000,
+          "total_duration": 3700000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 3450000000,
+          "total_duration": 3800000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 3050000000,
+          "total_duration": 3400000000
+        }
+      ]
+    },
+    {
+      "model": "Ember 9B",
+      "runs": [
+        {
+          "eval_count": 128,
+          "eval_duration": 4500000000,
+          "total_duration": 4850000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 4400000000,
+          "total_duration": 4750000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 4600000000,
+          "total_duration": 4950000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 4700000000,
+          "total_duration": 5050000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 4300000000,
+          "total_duration": 4650000000
+        }
+      ]
+    },
+    {
+      "model": "North 14B",
+      "runs": [
+        {
+          "eval_count": 128,
+          "eval_duration": 5750000000,
+          "total_duration": 6100000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 5650000000,
+          "total_duration": 6000000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 5850000000,
+          "total_duration": 6200000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 5950000000,
+          "total_duration": 6300000000
+        },
+        {
+          "eval_count": 128,
+          "eval_duration": 5550000000,
+          "total_duration": 5900000000
+        }
+      ]
+    }
+  ]
+}
