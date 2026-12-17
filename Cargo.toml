@@ -1,6 +1,6 @@
 [package]
 name = "modelbench"
-version = "0.2.1"
+version = "0.2.2"
 edition = "2021"
 description = "Benchmark local Ollama models with repeated runs, median decode speed and JSON reports."
 license = "MIT"

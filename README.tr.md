@@ -14,7 +14,7 @@ PowerShell üzerinden örneği çalıştırmak için çıkarılan klasörde şu 
 
 [Kaynak koddan derleme ve ayrıntılar](README.md)
 
-## Karşılaştırma · v0.2.1
+## Karşılaştırma · v0.2.2
 
 **Compare** sekmesinde iki model seç. Kategori kartlarıyla filtrele, önemli satırları yıldızla ve CSV veya Markdown olarak dışa aktar. Çubukların ölçeği satıra özeldir. Sağda B ile A arasındaki fark ve A’nın mutlak değerine göre yüzde değişim gösterilir.
 

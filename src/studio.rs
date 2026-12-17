@@ -31,7 +31,7 @@ fn banner(ui: &mut Ui, page: &mut usize) {
             }
         }
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            sub(ui, "v0.2.1");
+            sub(ui, "v0.2.2");
             ui.colored_label(ACC, "LOCAL");
         });
     });
